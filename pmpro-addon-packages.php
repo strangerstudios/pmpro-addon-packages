@@ -40,11 +40,7 @@ if ( file_exists( $custom_file ) ) {
  * Add meta box to posts to set price and levels
  */
 function pmproap_post_meta() {
-	global $membership_levels, $post, $wpdb, $pmpro_currency_symbol, $pmpro_page_levels;
-
-	if ( empty( $pmpro_page_levels[ $post->ID ] ) ) {
-		$pmpro_page_levels[ $post->ID ] = $wpdb->get_col( $wpdb->prepare( "SELECT membership_id FROM {$wpdb->pmpro_memberships_pages} WHERE page_id = %d", $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- PMPro custom table.
-	}
+	global $membership_levels, $post, $pmpro_currency_symbol;
 
 	$pmproap_price = get_post_meta( $post->ID, '_pmproap_price', true );
 ?>
@@ -223,9 +219,20 @@ function pmproap_isPostLocked( $post_id ) {
 		return true;
 	}
 
-	// No levels on the post itself, so check for levels on its categories (and other restrictable taxonomies in PMPro 3.8.1+).
-	$taxonomies = function_exists( 'pmpro_get_restrictable_taxonomies' ) ? pmpro_get_restrictable_taxonomies() : array( 'category' );
-	$taxonomies = array_intersect( $taxonomies, get_object_taxonomies( get_post_type( $post_id ) ) );
+	// No levels on the post itself, so check for levels on its terms, matching core pmpro_has_membership_access().
+	static $term_locked = array();
+	if ( isset( $term_locked[ $post_id ] ) ) {
+		return $term_locked[ $post_id ];
+	}
+	$term_locked[ $post_id ] = false;
+
+	if ( function_exists( 'pmpro_get_restrictable_taxonomies' ) ) {
+		// PMPro 3.8.1+: any restrictable taxonomy registered for this post type.
+		$taxonomies = array_intersect( pmpro_get_restrictable_taxonomies(), get_object_taxonomies( get_post_type( $post_id ) ) );
+	} else {
+		// Older PMPro: only categories and tags on posts.
+		$taxonomies = 'post' === get_post_type( $post_id ) ? array( 'category', 'post_tag' ) : array();
+	}
 	if ( empty( $taxonomies ) ) {
 		return false;
 	}
@@ -237,7 +244,8 @@ function pmproap_isPostLocked( $post_id ) {
 
 	$term_levels = $wpdb->get_col( "SELECT mc.membership_id FROM {$wpdb->pmpro_memberships_categories} mc INNER JOIN {$wpdb->pmpro_membership_levels} m ON mc.membership_id = m.id WHERE mc.category_id IN (" . implode( ',', array_map( 'intval', $term_ids ) ) . ')' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- PMPro custom tables. Term IDs are intval()'d.
 
-	return ! empty( $term_levels );
+	$term_locked[ $post_id ] = ! empty( $term_levels );
+	return $term_locked[ $post_id ];
 }
 
 /**
