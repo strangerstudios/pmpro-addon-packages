@@ -629,20 +629,57 @@ function pmproap_pmpro_checkout_checks( $continue ) {
 		$continue = false;
 	}
 
+	// The checkout level must be one of the package's required levels, or the member pays but can't view the content.
+	if ( $continue && ! empty( $_REQUEST['ap'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- See above.
+		$checkout_level = pmpro_getLevelAtCheckout();
+		if ( empty( $checkout_level->id ) || ! pmproap_package_requires_level( $_REQUEST['ap'], $checkout_level->id ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- See above. Value is cast with intval() in pmproap_package_requires_level().
+			pmpro_setMessage( __( 'The content you are trying to purchase is not available for this membership level.', 'pmpro-addon-packages' ), 'pmpro_error' );
+			$continue = false;
+		}
+	}
+
 	return $continue;
 }
 add_filter( 'pmpro_checkout_checks', 'pmproap_pmpro_checkout_checks' );
 
 /**
- * Show the same error when the checkout page first loads, before the user enters any details.
- * On submit, pmproap_pmpro_checkout_checks() sets the error and stops checkout.
+ * Check whether a level is one of an Addon Package's required levels (including category levels).
+ *
+ * @param int $ap       The Addon Package post ID.
+ * @param int $level_id The level ID to check.
+ * @return bool True if the level gives access to the package once purchased.
  */
-function pmproap_pmpro_checkout_preheader_invalid_package() {
-	if ( pmpro_was_checkout_form_submitted() || empty( $_REQUEST['ap'] ) || pmproap_is_valid_package( $_REQUEST['ap'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only notice. Value is cast with intval() in pmproap_is_valid_package().
+function pmproap_package_requires_level( $ap, $level_id ) {
+	if ( ! intval( $ap ) ) {
+		return false;
+	}
+
+	$has_access  = pmpro_has_membership_access( intval( $ap ), null, true );
+	$post_levels = empty( $has_access[1] ) ? array() : array_map( 'intval', $has_access[1] );
+	return in_array( (int) $level_id, $post_levels, true );
+}
+
+/**
+ * Show the same errors when the checkout page first loads, before the user enters any details.
+ * On submit, pmproap_pmpro_checkout_checks() sets the error and stops checkout.
+ *
+ * @param object|null $level The checkout level. Passed by PMPro 3.4+.
+ */
+function pmproap_pmpro_checkout_preheader_invalid_package( $level = null ) {
+	if ( pmpro_was_checkout_form_submitted() || empty( $_REQUEST['ap'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only notice.
 		return;
 	}
 
-	pmpro_setMessage( __( 'The content you are trying to purchase is not available.', 'pmpro-addon-packages' ), 'pmpro_error' );
+	// PMPro versions before 3.4 don't pass the level to this hook.
+	if ( empty( $level->id ) ) {
+		$level = pmpro_getLevelAtCheckout();
+	}
+
+	if ( ! pmproap_is_valid_package( $_REQUEST['ap'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only notice. Value is cast with intval() in pmproap_is_valid_package().
+		pmpro_setMessage( __( 'The content you are trying to purchase is not available.', 'pmpro-addon-packages' ), 'pmpro_error' );
+	} elseif ( ! empty( $level->id ) && ! pmproap_package_requires_level( $_REQUEST['ap'], $level->id ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only notice. Value is cast with intval() in pmproap_package_requires_level().
+		pmpro_setMessage( __( 'The content you are trying to purchase is not available for this membership level.', 'pmpro-addon-packages' ), 'pmpro_error' );
+	}
 }
 add_action( 'pmpro_checkout_preheader', 'pmproap_pmpro_checkout_preheader_invalid_package' );
 
