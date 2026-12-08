@@ -50,7 +50,7 @@ function pmproap_post_meta() {
 ?>
 	<input type="hidden" name="pmproap_noncename" id="pmproap_noncename" value="<?php echo esc_attr( wp_create_nonce( plugin_basename( __FILE__ ) ) ); ?>" />
 	<input type="hidden" name="quick_edit" value="true" />
-	<?php if ( $pmproap_price && empty( $pmpro_page_levels[ $post->ID ] ) ) { ?>
+	<?php if ( $pmproap_price && ! pmproap_isPostLocked( $post->ID ) ) { ?>
 		<p><strong class="pmpro_red"><?php esc_html_e( 'Warning: This page is not locked down yet.', 'pmpro-addon-packages' ); ?></strong> <?php esc_html_e( 'You must select at least one membership level in the sidebar to the right to restrict access to this page. You can create a free membership level for this purpose if you need to.', 'pmpro-addon-packages' ); ?></p>
 	<?php } elseif ( $pmproap_price ) { ?>
 		<p><strong class="pmpro_green"><?php esc_html_e( 'This page is restricted.', 'pmpro-addon-packages' ); ?></strong> <?php printf( esc_html__( 'Members will have to pay %s to gain access to this page. To open access to all members, delete the price below then Save/Update this post.', 'pmpro-addon-packages' ), wp_kses_post( pmpro_formatPrice( pmproap_normalize_price( $pmproap_price ) ) ) ); ?></p>
@@ -219,12 +219,25 @@ function pmproap_isPostLocked( $post_id ) {
 		$pmpro_page_levels[ $post_id ] = $wpdb->get_col( $wpdb->prepare( "SELECT membership_id FROM {$wpdb->pmpro_memberships_pages} WHERE page_id = %d", $post_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- PMPro custom table.
 	}
 
-	if ( empty( $pmpro_page_levels[ $post_id ] ) ) {
+	if ( ! empty( $pmpro_page_levels[ $post_id ] ) ) {
+		return true;
+	}
+
+	// No levels on the post itself, so check for levels on its categories (and other restrictable taxonomies in PMPro 3.8.1+).
+	$taxonomies = function_exists( 'pmpro_get_restrictable_taxonomies' ) ? pmpro_get_restrictable_taxonomies() : array( 'category' );
+	$taxonomies = array_intersect( $taxonomies, get_object_taxonomies( get_post_type( $post_id ) ) );
+	if ( empty( $taxonomies ) ) {
 		return false;
 	}
 
-	// must be locked down then
-	return true;
+	$term_ids = wp_get_object_terms( $post_id, array_values( $taxonomies ), array( 'fields' => 'ids' ) );
+	if ( empty( $term_ids ) || is_wp_error( $term_ids ) ) {
+		return false;
+	}
+
+	$term_levels = $wpdb->get_col( "SELECT mc.membership_id FROM {$wpdb->pmpro_memberships_categories} mc INNER JOIN {$wpdb->pmpro_membership_levels} m ON mc.membership_id = m.id WHERE mc.category_id IN (" . implode( ',', array_map( 'intval', $term_ids ) ) . ')' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- PMPro custom tables. Term IDs are intval()'d.
+
+	return ! empty( $term_levels );
 }
 
 /**
