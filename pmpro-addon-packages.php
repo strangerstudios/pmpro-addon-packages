@@ -531,7 +531,7 @@ function pmproap_pmpro_updated_order_paypal( $order ) {
 		}
 
 		preg_match( '/Addon Package:(.*)\(#(\d+)\)/', $order->notes, $matches );
-		$pmproap_ap = $matches[2];
+		$pmproap_ap = empty( $matches[2] ) ? 0 : $matches[2];
 		if ( ! empty( $pmproap_ap ) ) {
 			pmproap_addMemberToPost( $order->user_id, $pmproap_ap );
 			update_pmpro_membership_order_meta( $order->id, 'pmproap_access_granted', $pmproap_ap );
