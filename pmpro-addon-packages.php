@@ -111,19 +111,7 @@ function pmproap_post_save( $post_id ) {
 
 	// OK, we're authenticated: we need to find and save the data
 	if ( isset( $_POST['pmproap_price'] ) ) {
-		$mydata = preg_replace( '/[^0-9.,]/', '', sanitize_text_field( $_POST['pmproap_price'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Saved with update_post_meta(), which unslashes.
-
-		// Save a plain number so the price isn't cut off at the comma when charged.
-		if ( preg_match( '/^\d{1,3}(,\d{3})+(\.\d+)?$/', $mydata ) ) {
-			// Comma thousands separator: 1,000 or 1,000.50.
-			$mydata = str_replace( ',', '', $mydata );
-		} elseif ( preg_match( '/^\d{1,3}(\.\d{3})+,\d{1,2}$/', $mydata ) ) {
-			// Period thousands separator with comma decimal: 1.000,50.
-			$mydata = str_replace( array( '.', ',' ), array( '', '.' ), $mydata );
-		} elseif ( preg_match( '/^\d+,\d{1,2}$/', $mydata ) ) {
-			// Comma decimal separator: 9,99.
-			$mydata = str_replace( ',', '.', $mydata );
-		}
+		$mydata = pmproap_normalize_price( sanitize_text_field( $_POST['pmproap_price'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Saved with update_post_meta(), which unslashes.
 		update_post_meta( $post_id, '_pmproap_price', $mydata );
 		return $mydata;
 	}
@@ -184,6 +172,30 @@ function pmproap_addMemberToPost( $user_id, $post_id ) {
 
 	// Trigger that user has been added.
 	do_action( 'pmproap_action_add_to_package', $user_id, $post_id );
+}
+
+/**
+ * Turn an Addon Package price into a plain number so it isn't cut off at the comma when charged.
+ * Also used when reading prices saved before commas were normalized on save.
+ *
+ * @param string $price The price as typed or stored.
+ * @return string The price with only digits and a period decimal separator.
+ */
+function pmproap_normalize_price( $price ) {
+	$price = preg_replace( '/[^0-9.,]/', '', (string) $price );
+
+	if ( preg_match( '/^\d{1,3}(,\d{3})+(\.\d+)?$/', $price ) ) {
+		// Comma thousands separator: 1,000 or 1,000.50.
+		$price = str_replace( ',', '', $price );
+	} elseif ( preg_match( '/^\d{1,3}(\.\d{3})+,\d{1,2}$/', $price ) ) {
+		// Period thousands separator with comma decimal: 1.000,50.
+		$price = str_replace( array( '.', ',' ), array( '', '.' ), $price );
+	} elseif ( preg_match( '/^\d+,\d{1,2}$/', $price ) ) {
+		// Comma decimal separator: 9,99.
+		$price = str_replace( ',', '.', $price );
+	}
+
+	return $price;
 }
 
 /**
@@ -363,7 +375,7 @@ function pmproap_pmpro_text_filter( $text ) {
 				$text .= '<p><a class="' . pmpro_get_element_class( 'pmpro_btn' ) . '" href="' . pmpro_url( 'levels' ) . '">' . __( 'Choose a Membership Level', 'pmpro-addon-packages' ) . '</a></p>';
 			} else {
 				// what's the price
-				$pmproap_price = get_post_meta( $post->ID, '_pmproap_price', true );
+				$pmproap_price = pmproap_normalize_price( get_post_meta( $post->ID, '_pmproap_price', true ) );
 
 				// check for all access levels
 				$all_access_levels = apply_filters( 'pmproap_all_access_levels', array(), $current_user->ID, $post->ID );
@@ -563,7 +575,7 @@ function pmproap_pmpro_checkout_level( $level ) {
 	if ( isset( $_REQUEST['ap'] ) && ! empty( $_REQUEST['ap'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; adjusts the displayed checkout level.
 		$ap = intval( $_REQUEST['ap'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; see above.
 		$ap_post = get_post( $ap );
-		$pmproap_price = get_post_meta( $ap, '_pmproap_price', true );
+		$pmproap_price = pmproap_normalize_price( get_post_meta( $ap, '_pmproap_price', true ) );
 
 		if ( ! empty( $pmproap_price ) && pmproap_is_valid_package( $ap ) ) {
 			if ( pmpro_hasMembershipLevel( $level->id ) ) {
@@ -642,7 +654,7 @@ function pmproap_get_addon_price_at_checkout() {
 	// Get the price for the addon package if there is one set.
 	if ( isset( $_REQUEST['ap'] ) && ! empty( $_REQUEST['ap'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only price lookup.
 		$ap            = intval( $_REQUEST['ap'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only price lookup.
-		$pmproap_price = get_post_meta( $ap, '_pmproap_price', true );
+		$pmproap_price = pmproap_normalize_price( get_post_meta( $ap, '_pmproap_price', true ) );
 		if ( ! empty( $pmproap_price ) && pmproap_is_valid_package( $ap ) ) {
 			$price = $pmproap_price;
 		}
