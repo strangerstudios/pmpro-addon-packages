@@ -2,17 +2,17 @@
 # This file is distributed under the same license as the Paid Memberships Pro - Addon Packages plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Paid Memberships Pro - Addon Packages 0.9.4\n"
-"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
-"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
-"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T17:43:18+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-08T16:57:03+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Addon Packages 0.9.5\n"
+"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-addon-packages\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #: pmpro-addon-packages.php:50
 #: pmpro-addon-packages.php:54
@@ -48,6 +48,7 @@ msgstr ""
 #: pmpro-addon-packages.php:111
 #: pmpro-addon-packages.php:115
 #: pmpro-addon-packages.php:139
+#: pmpro-addon-packages.php:135
 msgid "PMPro Addon Package Settings"
 msgstr ""
 
@@ -55,6 +56,7 @@ msgstr ""
 #: pmpro-addon-packages.php:302
 #: pmpro-addon-packages.php:306
 #: pmpro-addon-packages.php:350
+#: pmpro-addon-packages.php:396
 msgid "You must first purchase a membership level before purchasing this content. "
 msgstr ""
 
@@ -66,6 +68,7 @@ msgstr ""
 #: pmpro-addon-packages.php:319
 #: pmpro-addon-packages.php:323
 #: pmpro-addon-packages.php:367
+#: pmpro-addon-packages.php:413
 #, php-format
 msgid "This content requires that you purchase additional access. The price is %1$s or free for our %2$s members."
 msgstr ""
@@ -77,6 +80,8 @@ msgstr ""
 #: pmpro-addon-packages.php:324
 #: pmpro-addon-packages.php:351
 #: pmpro-addon-packages.php:368
+#: pmpro-addon-packages.php:397
+#: pmpro-addon-packages.php:414
 msgid "Choose a Membership Level"
 msgstr ""
 
@@ -84,6 +89,7 @@ msgstr ""
 #: pmpro-addon-packages.php:320
 #: pmpro-addon-packages.php:324
 #: pmpro-addon-packages.php:368
+#: pmpro-addon-packages.php:414
 #, php-format
 msgid "Purchase this Content (%s)"
 msgstr ""
@@ -92,6 +98,7 @@ msgstr ""
 #: pmpro-addon-packages.php:322
 #: pmpro-addon-packages.php:326
 #: pmpro-addon-packages.php:370
+#: pmpro-addon-packages.php:416
 #, php-format
 msgid "This content requires that you purchase additional access. The price is %s."
 msgstr ""
@@ -107,6 +114,7 @@ msgstr ""
 #: pmpro-addon-packages.php:504
 #: pmpro-addon-packages.php:508
 #: pmpro-addon-packages.php:579
+#: pmpro-addon-packages.php:630
 #, php-format
 msgid " + access to %s"
 msgstr ""
@@ -118,6 +126,7 @@ msgstr ""
 #: pmpro-addon-packages.php:706
 #: pmpro-addon-packages.php:710
 #: pmpro-addon-packages.php:876
+#: pmpro-addon-packages.php:964
 msgid " membership level"
 msgstr ""
 
@@ -128,6 +137,7 @@ msgstr ""
 #: pmpro-addon-packages.php:707
 #: pmpro-addon-packages.php:711
 #: pmpro-addon-packages.php:877
+#: pmpro-addon-packages.php:965
 msgid "You are purchasing additional access to:"
 msgstr ""
 
@@ -138,6 +148,7 @@ msgstr ""
 #: pmpro-addon-packages.php:707
 #: pmpro-addon-packages.php:711
 #: pmpro-addon-packages.php:877
+#: pmpro-addon-packages.php:965
 msgid "You have selected the"
 msgstr ""
 
@@ -148,6 +159,7 @@ msgstr ""
 #: pmpro-addon-packages.php:728
 #: pmpro-addon-packages.php:732
 #: pmpro-addon-packages.php:898
+#: pmpro-addon-packages.php:986
 msgid "The price"
 msgstr ""
 
@@ -158,6 +170,7 @@ msgstr ""
 #: pmpro-addon-packages.php:728
 #: pmpro-addon-packages.php:732
 #: pmpro-addon-packages.php:898
+#: pmpro-addon-packages.php:986
 msgid "The price for membership"
 msgstr ""
 
@@ -168,6 +181,7 @@ msgstr ""
 #: pmpro-addon-packages.php:729
 #: pmpro-addon-packages.php:733
 #: pmpro-addon-packages.php:899
+#: pmpro-addon-packages.php:987
 msgid " now"
 msgstr ""
 
@@ -178,6 +192,7 @@ msgstr ""
 #: pmpro-addon-packages.php:779
 #: pmpro-addon-packages.php:783
 #: pmpro-addon-packages.php:949
+#: pmpro-addon-packages.php:1037
 #, php-format
 msgid "Continue on to %s."
 msgstr ""
@@ -190,6 +205,7 @@ msgstr ""
 #: pmpro-addon-packages.php:887
 #: pmpro-addon-packages.php:891
 #: pmpro-addon-packages.php:1057
+#: pmpro-addon-packages.php:1145
 msgid "Purchased Addon Packages"
 msgstr ""
 
@@ -200,6 +216,7 @@ msgstr ""
 #: pmpro-addon-packages.php:904
 #: pmpro-addon-packages.php:908
 #: pmpro-addon-packages.php:1074
+#: pmpro-addon-packages.php:1162
 #, php-format
 msgid "[Deleted Post with ID#%s]"
 msgstr ""
@@ -212,6 +229,7 @@ msgstr ""
 #: pmpro-addon-packages.php:909
 #: pmpro-addon-packages.php:913
 #: pmpro-addon-packages.php:1079
+#: pmpro-addon-packages.php:1167
 msgid "remove"
 msgstr ""
 
@@ -223,6 +241,7 @@ msgstr ""
 #: pmpro-addon-packages.php:918
 #: pmpro-addon-packages.php:922
 #: pmpro-addon-packages.php:1088
+#: pmpro-addon-packages.php:1176
 msgid "Give this User a Package"
 msgstr ""
 
@@ -242,6 +261,8 @@ msgstr ""
 #: pmpro-addon-packages.php:942
 #: pmpro-addon-packages.php:1090
 #: pmpro-addon-packages.php:1108
+#: pmpro-addon-packages.php:1178
+#: pmpro-addon-packages.php:1196
 msgid "Enter a post/page ID"
 msgstr ""
 
@@ -253,6 +274,7 @@ msgstr ""
 #: pmpro-addon-packages.php:926
 #: pmpro-addon-packages.php:930
 #: pmpro-addon-packages.php:1096
+#: pmpro-addon-packages.php:1184
 msgid "+ Add Another"
 msgstr ""
 
@@ -264,6 +286,7 @@ msgstr ""
 #: pmpro-addon-packages.php:1050
 #: pmpro-addon-packages.php:1065
 #: pmpro-addon-packages.php:1231
+#: pmpro-addon-packages.php:1319
 msgid "Docs"
 msgstr ""
 
@@ -275,6 +298,7 @@ msgstr ""
 #: pmpro-addon-packages.php:1050
 #: pmpro-addon-packages.php:1065
 #: pmpro-addon-packages.php:1231
+#: pmpro-addon-packages.php:1319
 msgid "View Documentation"
 msgstr ""
 
@@ -286,6 +310,7 @@ msgstr ""
 #: pmpro-addon-packages.php:1051
 #: pmpro-addon-packages.php:1066
 #: pmpro-addon-packages.php:1232
+#: pmpro-addon-packages.php:1320
 msgid "Support"
 msgstr ""
 
@@ -297,6 +322,7 @@ msgstr ""
 #: pmpro-addon-packages.php:1051
 #: pmpro-addon-packages.php:1066
 #: pmpro-addon-packages.php:1232
+#: pmpro-addon-packages.php:1320
 msgid "Visit Customer Support Forum"
 msgstr ""
 
@@ -325,39 +351,41 @@ msgid "No add on packages found."
 msgstr ""
 
 #. Plugin Name of the plugin
-#: pmpro-addon-packages.php
+#: pmpro-addon-packages.php:3
 msgid "Paid Memberships Pro - Addon Packages"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: pmpro-addon-packages.php
+#: pmpro-addon-packages.php:4
 msgid "https://www.paidmembershipspro.com/add-ons/pmpro-purchase-access-to-a-single-page/"
 msgstr ""
 
 #. Description of the plugin
-#: pmpro-addon-packages.php
+#: pmpro-addon-packages.php:5
 msgid "Sell members-only access to individual pages or posts, or sell a la carte items for a flat fee."
 msgstr ""
 
 #. Author of the plugin
-#: pmpro-addon-packages.php
+#: pmpro-addon-packages.php:7
 msgid "Paid Memberships Pro"
 msgstr ""
 
 #. Author URI of the plugin
-#: pmpro-addon-packages.php
+#: pmpro-addon-packages.php:8
 msgid "https://www.paidmembershipspro.com"
 msgstr ""
 
 #: pmpro-addon-packages.php:280
 #: pmpro-addon-packages.php:284
 #: pmpro-addon-packages.php:328
+#: pmpro-addon-packages.php:374
 msgid "Purchase Required"
 msgstr ""
 
 #: pmpro-addon-packages.php:323
 #: pmpro-addon-packages.php:327
 #: pmpro-addon-packages.php:371
+#: pmpro-addon-packages.php:417
 msgid "Click Here to Check Out"
 msgstr ""
 
@@ -366,6 +394,7 @@ msgstr ""
 #: pmpro-addon-packages.php:810
 #: pmpro-addon-packages.php:814
 #: pmpro-addon-packages.php:980
+#: pmpro-addon-packages.php:1068
 #, php-format
 msgid "(Access expires on %s)"
 msgstr ""
@@ -375,6 +404,7 @@ msgstr ""
 #: pmpro-addon-packages.php:861
 #: pmpro-addon-packages.php:865
 #: pmpro-addon-packages.php:1031
+#: pmpro-addon-packages.php:1119
 msgid "Additional Access"
 msgstr ""
 
@@ -383,11 +413,23 @@ msgstr ""
 #: pmpro-addon-packages.php:868
 #: pmpro-addon-packages.php:872
 #: pmpro-addon-packages.php:1038
+#: pmpro-addon-packages.php:1126
 #, php-format
 msgid "Expires on %s"
 msgstr ""
 
 #: pmpro-addon-packages.php:598
 #: pmpro-addon-packages.php:615
+#: pmpro-addon-packages.php:649
+#: pmpro-addon-packages.php:700
 msgid "The content you are trying to purchase is not available."
+msgstr ""
+
+#: pmpro-addon-packages.php:54
+msgid "To charge for access to this post, set a price below then Save/Update this post. Only members of the levels set in the \"Require Membership\" sidebar will be able to purchase access to this post."
+msgstr ""
+
+#: pmpro-addon-packages.php:657
+#: pmpro-addon-packages.php:702
+msgid "The content you are trying to purchase is not available for this membership level."
 msgstr ""
