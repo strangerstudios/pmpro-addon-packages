@@ -2,8 +2,8 @@
 Contributors: strangerstudios
 Tags: pmpro, paid memberships pro, ecommerce
 Requires at least: 5.2
-Tested up to: 7.1
-Stable tag: 0.9.4
+Tested up to: 7.2
+Stable tag: 0.9.5
 
 Allow PMPro members to purchase access to specific pages. This plugin is meant to be a temporary solution until support for multiple membership levels is added to PMPro.
 
@@ -59,6 +59,14 @@ Please visit our premium support site at http://www.paidmembershipspro.com for m
 Please Note: This plugin is meant as a temporary solution. Most updates and fixes will be reserved for when this functionality is built into Paid Memberships Pro. We may not fix the pmpro-addon-packages plugin itself unless it is critical.
 
 == Changelog ==
+= 0.9.5 - 2026-12-08 =
+* BUG FIX: Fixed an issue where members who purchased an Addon Package before `PMPROAP_EXP_DAYS` was set would lose access to it. These earlier purchases now do not expire. #81 (@dparker1005)
+* BUG FIX: Fixed an issue where saving a paid PayPal Standard or CCBill order would give Addon Package access again or reset its expiration date. Orders paid before this update may give access one more time the next time they are saved. #82 (@dparker1005)
+* BUG FIX: Fixed an issue where Addon Package prices entered with a comma (such as 1,000 or 9,99) were charged at the wrong amount. #83 (@dparker1005)
+* BUG FIX: Fixed an issue where members could check out for an Addon Package with a membership level that does not give access to it. #84 (@dparker1005)
+* BUG FIX: Fixed an issue where Addon Packages restricted only by category or tag could not be purchased. Members of the category's or tag's level could also view these posts without buying them; after updating, they must purchase the package. #86 (@dparker1005)
+* REFACTOR: Removed an incorrect note in the Addon Package settings that package pricing also protects subpages. #85 (@dparker1005)
+
 = 0.9.4 - 2026-11-18 =
 * ENHANCEMENT: Checkout links that pass only ?ap= now pick a membership level that unlocks the Addon Package, instead of the site's default level. #76 (@dparker1005)
 * ENHANCEMENT: Users with the pmpro_membershiplevels capability can now set Addon Package prices. Developers can change the required capability with the new `pmproap_edit_price_capability` filter. #77 (@dparker1005)
