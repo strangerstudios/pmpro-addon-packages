@@ -118,7 +118,7 @@
 					<?php
 						foreach($pmproap_posts as $post)
 						{
-							$pmproap_price = get_post_meta($post->ID, "_pmproap_price", true);																				
+							$pmproap_price = pmproap_normalize_price( get_post_meta($post->ID, "_pmproap_price", true) );																				
 							?>
 							<tr id="pmpro_addon_package-<?php echo esc_attr( $post->ID ); ?>" class="pmpro_addon_package">
 							<?php 
@@ -170,7 +170,7 @@
 											<?php
 										} else {										
 											//what's the price
-											$pmproap_price = get_post_meta($post->ID, "_pmproap_price", true);
+											$pmproap_price = pmproap_normalize_price( get_post_meta($post->ID, "_pmproap_price", true) );
 											?>
 												<a class="pmpro_btn" href="<?php echo esc_url( pmpro_url( "checkout", "?level=" . $text_level_id . "&ap=" . $post->ID ) ); ?>">
 													<?php echo wp_kses_post( $checkout_button ); ?> &mdash; <span class="pmpro_addon_package-price"><?php echo wp_kses_post( pmpro_formatPrice( $pmproap_price ) ); ?></span>
@@ -199,7 +199,7 @@
 							<div class="row">
 						<?php
 							foreach($row as $post): 
-								$pmproap_price = get_post_meta($post->ID, "_pmproap_price", true); ?>
+								$pmproap_price = pmproap_normalize_price( get_post_meta($post->ID, "_pmproap_price", true) ); ?>
 								<div class="medium-<?php
 									if($layout == '2col')
 										echo '6 ';
@@ -249,7 +249,7 @@
 														<?php
 													} else {													
 														//what's the price
-														$pmproap_price = get_post_meta($post->ID, "_pmproap_price", true);														
+														$pmproap_price = pmproap_normalize_price( get_post_meta($post->ID, "_pmproap_price", true) );														
 														?>
 														<p class="pmpro_addon_package-buy"><a class="pmpro_btn" href="<?php echo esc_url( pmpro_url("checkout", "?level=" . $text_level_id . "&ap=" . $post->ID) ); ?>"><?php echo wp_kses_post( $checkout_button ); ?> &mdash; <span class="pmpro_addon_package-price"><?php echo wp_kses_post( pmpro_formatPrice($pmproap_price) ); ?></span></a></p>
 														<?php

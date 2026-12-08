@@ -53,7 +53,7 @@ function pmproap_post_meta() {
 	<?php if ( $pmproap_price && empty( $pmpro_page_levels[ $post->ID ] ) ) { ?>
 		<p><strong class="pmpro_red"><?php esc_html_e( 'Warning: This page is not locked down yet.', 'pmpro-addon-packages' ); ?></strong> <?php esc_html_e( 'You must select at least one membership level in the sidebar to the right to restrict access to this page. You can create a free membership level for this purpose if you need to.', 'pmpro-addon-packages' ); ?></p>
 	<?php } elseif ( $pmproap_price ) { ?>
-		<p><strong class="pmpro_green"><?php esc_html_e( 'This page is restricted.', 'pmpro-addon-packages' ); ?></strong> <?php printf( esc_html__( 'Members will have to pay %s to gain access to this page. To open access to all members, delete the price below then Save/Update this post.', 'pmpro-addon-packages' ), wp_kses_post( pmpro_formatPrice( $pmproap_price ) ) ); ?></p>
+		<p><strong class="pmpro_green"><?php esc_html_e( 'This page is restricted.', 'pmpro-addon-packages' ); ?></strong> <?php printf( esc_html__( 'Members will have to pay %s to gain access to this page. To open access to all members, delete the price below then Save/Update this post.', 'pmpro-addon-packages' ), wp_kses_post( pmpro_formatPrice( pmproap_normalize_price( $pmproap_price ) ) ) ); ?></p>
 	<?php } else { ?>
 		<p><?php esc_html_e( 'To charge for access to this post and any subpages, set a price below then Save/Update this post. Only members of the levels set in the "Require Membership" sidebar will be able to purchase access to this post.', 'pmpro-addon-packages' ); ?></p>
 	<?php } ?>
@@ -111,7 +111,7 @@ function pmproap_post_save( $post_id ) {
 
 	// OK, we're authenticated: we need to find and save the data
 	if ( isset( $_POST['pmproap_price'] ) ) {
-		$mydata = preg_replace( '/[^0-9.,]/', '', sanitize_text_field( $_POST['pmproap_price'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Saved with update_post_meta(), which unslashes.
+		$mydata = pmproap_normalize_price( sanitize_text_field( $_POST['pmproap_price'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Saved with update_post_meta(), which unslashes.
 		update_post_meta( $post_id, '_pmproap_price', $mydata );
 		return $mydata;
 	}
@@ -172,6 +172,30 @@ function pmproap_addMemberToPost( $user_id, $post_id ) {
 
 	// Trigger that user has been added.
 	do_action( 'pmproap_action_add_to_package', $user_id, $post_id );
+}
+
+/**
+ * Turn an Addon Package price into a plain number so it isn't cut off at the comma when charged.
+ * Also used when reading prices saved before commas were normalized on save.
+ *
+ * @param string $price The price as typed or stored.
+ * @return string The price with only digits and a period decimal separator.
+ */
+function pmproap_normalize_price( $price ) {
+	$price = preg_replace( '/[^0-9.,]/', '', (string) $price );
+
+	if ( preg_match( '/^\d{1,3}(,\d{3})+(\.\d+)?$/', $price ) ) {
+		// Comma thousands separator: 1,000 or 1,000.50.
+		$price = str_replace( ',', '', $price );
+	} elseif ( preg_match( '/^\d{1,3}(\.\d{3})+,\d{1,2}$/', $price ) ) {
+		// Period thousands separator with comma decimal: 1.000,50.
+		$price = str_replace( array( '.', ',' ), array( '', '.' ), $price );
+	} elseif ( preg_match( '/^\d+,\d{1,2}$/', $price ) ) {
+		// Comma decimal separator: 9,99.
+		$price = str_replace( ',', '.', $price );
+	}
+
+	return $price;
 }
 
 /**
@@ -352,7 +376,7 @@ function pmproap_pmpro_text_filter( $text ) {
 				$text .= '<p><a class="' . pmpro_get_element_class( 'pmpro_btn' ) . '" href="' . pmpro_url( 'levels' ) . '">' . __( 'Choose a Membership Level', 'pmpro-addon-packages' ) . '</a></p>';
 			} else {
 				// what's the price
-				$pmproap_price = get_post_meta( $post->ID, '_pmproap_price', true );
+				$pmproap_price = pmproap_normalize_price( get_post_meta( $post->ID, '_pmproap_price', true ) );
 
 				// check for all access levels
 				$all_access_levels = apply_filters( 'pmproap_all_access_levels', array(), $current_user->ID, $post->ID );
@@ -557,7 +581,7 @@ function pmproap_pmpro_checkout_level( $level ) {
 	if ( isset( $_REQUEST['ap'] ) && ! empty( $_REQUEST['ap'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; adjusts the displayed checkout level.
 		$ap = intval( $_REQUEST['ap'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; see above.
 		$ap_post = get_post( $ap );
-		$pmproap_price = get_post_meta( $ap, '_pmproap_price', true );
+		$pmproap_price = pmproap_normalize_price( get_post_meta( $ap, '_pmproap_price', true ) );
 
 		if ( ! empty( $pmproap_price ) && pmproap_is_valid_package( $ap ) ) {
 			if ( pmpro_hasMembershipLevel( $level->id ) ) {
@@ -636,7 +660,7 @@ function pmproap_get_addon_price_at_checkout() {
 	// Get the price for the addon package if there is one set.
 	if ( isset( $_REQUEST['ap'] ) && ! empty( $_REQUEST['ap'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only price lookup.
 		$ap            = intval( $_REQUEST['ap'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only price lookup.
-		$pmproap_price = get_post_meta( $ap, '_pmproap_price', true );
+		$pmproap_price = pmproap_normalize_price( get_post_meta( $ap, '_pmproap_price', true ) );
 		if ( ! empty( $pmproap_price ) && pmproap_is_valid_package( $ap ) ) {
 			$price = $pmproap_price;
 		}
