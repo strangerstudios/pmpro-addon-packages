@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T16:57:03+00:00\n"
-"Project-Id-Version: Paid Memberships Pro - Addon Packages 0.9.5\n"
+"POT-Creation-Date: 2026-12-16T16:29:15+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Addon Packages 0.9.6\n"
 "Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-addon-packages\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -100,103 +100,103 @@ msgstr ""
 msgid "Click Here to Check Out"
 msgstr ""
 
-#: pmpro-addon-packages.php:630
+#: pmpro-addon-packages.php:633
 #, php-format
 msgid " + access to %s"
 msgstr ""
 
-#: pmpro-addon-packages.php:649
-#: pmpro-addon-packages.php:700
+#: pmpro-addon-packages.php:652
+#: pmpro-addon-packages.php:703
 msgid "The content you are trying to purchase is not available."
 msgstr ""
 
-#: pmpro-addon-packages.php:657
-#: pmpro-addon-packages.php:702
+#: pmpro-addon-packages.php:660
+#: pmpro-addon-packages.php:705
 msgid "The content you are trying to purchase is not available for this membership level."
 msgstr ""
 
-#: pmpro-addon-packages.php:964
+#: pmpro-addon-packages.php:1013
 msgid " membership level"
 msgstr ""
 
-#: pmpro-addon-packages.php:965
+#: pmpro-addon-packages.php:1014
 msgid "You have selected the"
 msgstr ""
 
-#: pmpro-addon-packages.php:965
+#: pmpro-addon-packages.php:1014
 msgid "You are purchasing additional access to:"
 msgstr ""
 
-#: pmpro-addon-packages.php:986
+#: pmpro-addon-packages.php:1035
 msgid "The price for membership"
 msgstr ""
 
-#: pmpro-addon-packages.php:986
+#: pmpro-addon-packages.php:1035
 msgid "The price"
 msgstr ""
 
-#: pmpro-addon-packages.php:987
+#: pmpro-addon-packages.php:1036
 msgid " now"
 msgstr ""
 
-#: pmpro-addon-packages.php:1037
+#: pmpro-addon-packages.php:1086
 #, php-format
 msgid "Continue on to %s."
 msgstr ""
 
-#: pmpro-addon-packages.php:1068
+#: pmpro-addon-packages.php:1117
 #, php-format
 msgid "(Access expires on %s)"
 msgstr ""
 
-#: pmpro-addon-packages.php:1119
+#: pmpro-addon-packages.php:1168
 msgid "Additional Access"
 msgstr ""
 
-#: pmpro-addon-packages.php:1126
+#: pmpro-addon-packages.php:1175
 #, php-format
 msgid "Expires on %s"
 msgstr ""
 
-#: pmpro-addon-packages.php:1145
+#: pmpro-addon-packages.php:1194
 msgid "Purchased Addon Packages"
 msgstr ""
 
-#: pmpro-addon-packages.php:1162
+#: pmpro-addon-packages.php:1211
 #, php-format
 msgid "[Deleted Post with ID#%s]"
 msgstr ""
 
-#: pmpro-addon-packages.php:1167
+#: pmpro-addon-packages.php:1216
 msgid "remove"
 msgstr ""
 
-#: pmpro-addon-packages.php:1176
+#: pmpro-addon-packages.php:1225
 msgid "Give this User a Package"
 msgstr ""
 
-#: pmpro-addon-packages.php:1178
-#: pmpro-addon-packages.php:1196
+#: pmpro-addon-packages.php:1227
+#: pmpro-addon-packages.php:1245
 msgid "Enter a post/page ID"
 msgstr ""
 
-#: pmpro-addon-packages.php:1184
+#: pmpro-addon-packages.php:1233
 msgid "+ Add Another"
 msgstr ""
 
-#: pmpro-addon-packages.php:1319
+#: pmpro-addon-packages.php:1368
 msgid "View Documentation"
 msgstr ""
 
-#: pmpro-addon-packages.php:1319
+#: pmpro-addon-packages.php:1368
 msgid "Docs"
 msgstr ""
 
-#: pmpro-addon-packages.php:1320
+#: pmpro-addon-packages.php:1369
 msgid "Visit Customer Support Forum"
 msgstr ""
 
-#: pmpro-addon-packages.php:1320
+#: pmpro-addon-packages.php:1369
 msgid "Support"
 msgstr ""
 
