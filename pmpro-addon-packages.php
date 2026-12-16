@@ -833,6 +833,9 @@ add_action( 'pmpro_after_checkout', 'pmproap_pmpro_after_checkout_clear_package_
  * If the membership ended before a package-only payment was completed, don't give the membership back.
  * Core always adds the checkout level, so end it right away. The purchaser still gets the package.
  *
+ * The expiration job removes the level. Cancelling it during checkout would run the cancellation hooks before
+ * other code hears that the level was added, and the confirmation page needs the purchaser to have the level.
+ *
  * @since TBD
  *
  * @param string $enddate The end date.
@@ -846,6 +849,7 @@ add_filter( 'pmpro_checkout_end_date', 'pmproap_pmpro_checkout_end_date_membersh
 
 /**
  * In that same case, keep any other level that the purchaser has changed to since.
+ * Only applies until pmproap_clear_package_only_checkout() runs, after the checkout's own membership change.
  *
  * @since TBD
  *
