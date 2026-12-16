@@ -618,6 +618,9 @@ function pmproap_pmpro_checkout_level( $level ) {
 				// unset expiration period and number
 				$level->expiration_period = null;
 				$level->expiration_number = null;
+
+				// Remember that this price doesn't include the membership, in case it ends before payment is completed.
+				$level->pmproap_package_only = true;
 			} else {
 				// add the ap price to the membership
 				$level->initial_payment = $level->initial_payment + $pmproap_price;
@@ -761,19 +764,27 @@ add_filter( 'pmpro_cancel_previous_subscriptions', 'pmproap_pmpro_cancel_previou
  * @param object $morder  The checkout order.
  */
 function pmproap_pmpro_checkout_before_change_membership_level( $user_id, $morder ) {
-	global $pmproap_package_only_checkout;
-	$pmproap_package_only_checkout = null;
+	global $pmproap_package_only_checkout, $pmproap_membership_ended_checkout;
+	$pmproap_package_only_checkout     = null;
+	$pmproap_membership_ended_checkout = null;
 
 	$user_id  = (int) $user_id;
 	$level_id = empty( $morder->membership_id ) ? 0 : (int) $morder->membership_id;
-	if ( $user_id < 1 || $level_id < 1 || empty( pmproap_get_addon_price_at_checkout() ) ) {
+	if ( $user_id < 1 || $level_id < 1 ) {
 		return;
 	}
 
 	// Use the purchaser's active memberships, not an access check that other Add Ons may filter.
-	$levels = pmpro_getMembershipLevelsForUser( $user_id );
-	if ( ! empty( $levels ) && in_array( $level_id, array_map( 'intval', wp_list_pluck( $levels, 'id' ) ), true ) ) {
+	$levels    = pmpro_getMembershipLevelsForUser( $user_id );
+	$has_level = ! empty( $levels ) && in_array( $level_id, array_map( 'intval', wp_list_pluck( $levels, 'id' ) ), true );
+	if ( $has_level && ! empty( pmproap_get_addon_price_at_checkout() ) ) {
 		$pmproap_package_only_checkout = array(
+			'user_id'  => $user_id,
+			'level_id' => $level_id,
+		);
+	} elseif ( ! $has_level && ! empty( $morder->membership_level->pmproap_package_only ) ) {
+		// They had the level when they started this checkout, but it ended before the payment was completed.
+		$pmproap_membership_ended_checkout = array(
 			'user_id'  => $user_id,
 			'level_id' => $level_id,
 		);
@@ -791,11 +802,16 @@ add_action( 'pmpro_checkout_before_change_membership_level', 'pmproap_pmpro_chec
  * @param int $user_id  The user whose membership changed.
  */
 function pmproap_clear_package_only_checkout( $level_id, $user_id ) {
-	global $pmproap_package_only_checkout;
+	global $pmproap_package_only_checkout, $pmproap_membership_ended_checkout;
 	if ( ! empty( $pmproap_package_only_checkout )
 		&& (int) $user_id === $pmproap_package_only_checkout['user_id']
 		&& (int) $level_id === $pmproap_package_only_checkout['level_id'] ) {
 		$pmproap_package_only_checkout = null;
+	}
+	if ( ! empty( $pmproap_membership_ended_checkout )
+		&& (int) $user_id === $pmproap_membership_ended_checkout['user_id']
+		&& (int) $level_id === $pmproap_membership_ended_checkout['level_id'] ) {
+		$pmproap_membership_ended_checkout = null;
 	}
 }
 add_action( 'pmpro_after_change_membership_level', 'pmproap_clear_package_only_checkout', 1, 2 );
@@ -812,6 +828,39 @@ function pmproap_pmpro_after_checkout_clear_package_only( $user_id, $morder = nu
 	pmproap_clear_package_only_checkout( empty( $morder->membership_id ) ? 0 : $morder->membership_id, $user_id );
 }
 add_action( 'pmpro_after_checkout', 'pmproap_pmpro_after_checkout_clear_package_only', 1, 2 );
+
+/**
+ * If the membership ended before a package-only payment was completed, don't give the membership back.
+ * Core always adds the checkout level, so end it right away. The purchaser still gets the package.
+ *
+ * The expiration job removes the level. Cancelling it during checkout would run the cancellation hooks before
+ * other code hears that the level was added, and the confirmation page needs the purchaser to have the level.
+ *
+ * @since TBD
+ *
+ * @param string $enddate The end date.
+ * @return string The end date.
+ */
+function pmproap_pmpro_checkout_end_date_membership_ended( $enddate ) {
+	global $pmproap_membership_ended_checkout;
+	return empty( $pmproap_membership_ended_checkout ) ? $enddate : current_time( 'mysql' );
+}
+add_filter( 'pmpro_checkout_end_date', 'pmproap_pmpro_checkout_end_date_membership_ended', 20 );
+
+/**
+ * In that same case, keep any other level that the purchaser has changed to since.
+ * Only applies until pmproap_clear_package_only_checkout() runs, after the checkout's own membership change.
+ *
+ * @since TBD
+ *
+ * @param bool $deactivate Whether to deactivate the purchaser's old levels.
+ * @return bool Whether to deactivate the purchaser's old levels.
+ */
+function pmproap_pmpro_deactivate_old_levels_membership_ended( $deactivate ) {
+	global $pmproap_membership_ended_checkout;
+	return empty( $pmproap_membership_ended_checkout ) ? $deactivate : false;
+}
+add_filter( 'pmpro_deactivate_old_levels', 'pmproap_pmpro_deactivate_old_levels_membership_ended' );
 
 if ( ! function_exists( 'pmproap_pmpro_checkout_end_date' ) ) {
 	/**
