@@ -3,7 +3,7 @@
  * Plugin Name: Paid Memberships Pro - Addon Packages
  * Plugin URI: https://www.paidmembershipspro.com/add-ons/pmpro-purchase-access-to-a-single-page/
  * Description: Sell members-only access to individual pages or posts, or sell a la carte items for a flat fee.
- * Version: 0.9.5
+ * Version: 0.9.6
  * Author: Paid Memberships Pro
  * Author URI: https://www.paidmembershipspro.com
  * Text Domain: pmpro-addon-packages
@@ -836,7 +836,7 @@ add_action( 'pmpro_after_checkout', 'pmproap_pmpro_after_checkout_clear_package_
  * The expiration job removes the level. Cancelling it during checkout would run the cancellation hooks before
  * other code hears that the level was added, and the confirmation page needs the purchaser to have the level.
  *
- * @since TBD
+ * @since 0.9.6
  *
  * @param string $enddate The end date.
  * @return string The end date.
@@ -851,7 +851,7 @@ add_filter( 'pmpro_checkout_end_date', 'pmproap_pmpro_checkout_end_date_membersh
  * In that same case, keep any other level that the purchaser has changed to since.
  * Only applies until pmproap_clear_package_only_checkout() runs, after the checkout's own membership change.
  *
- * @since TBD
+ * @since 0.9.6
  *
  * @param bool $deactivate Whether to deactivate the purchaser's old levels.
  * @return bool Whether to deactivate the purchaser's old levels.

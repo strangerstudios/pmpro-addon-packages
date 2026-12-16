@@ -3,7 +3,7 @@ Contributors: strangerstudios
 Tags: pmpro, paid memberships pro, ecommerce
 Requires at least: 5.2
 Tested up to: 7.2
-Stable tag: 0.9.5
+Stable tag: 0.9.6
 
 Allow PMPro members to purchase access to specific pages. This plugin is meant to be a temporary solution until support for multiple membership levels is added to PMPro.
 
@@ -59,6 +59,9 @@ Please visit our premium support site at http://www.paidmembershipspro.com for m
 Please Note: This plugin is meant as a temporary solution. Most updates and fixes will be reserved for when this functionality is built into Paid Memberships Pro. We may not fix the pmpro-addon-packages plugin itself unless it is critical.
 
 == Changelog ==
+= 0.9.6 - 2026-12-16 =
+* BUG FIX: Fixed an issue where a membership that ended before an Addon Package payment was completed would be restored without an end date. #87 (@dparker1005)
+
 = 0.9.5 - 2026-12-08 =
 * BUG FIX: Fixed an issue where members who purchased an Addon Package before `PMPROAP_EXP_DAYS` was set would lose access to it. These earlier purchases now do not expire. #81 (@dparker1005)
 * BUG FIX: Fixed an issue where saving a paid PayPal Standard or CCBill order would give Addon Package access again or reset its expiration date. Orders paid before this update may give access one more time the next time they are saved. #82 (@dparker1005)
