@@ -8,7 +8,7 @@ __Please Note:__ GitHub is for bug reports and contributions only. If you have a
 
 ## Getting Started
 
-* __Do not report potential security vulnerabilities here. Email them privately to [info@paidmembershipspro.com](mailto:info@paidmembershipspro.com) with the words "Security Vulnerability" in the subject.__
+* __Do not report potential security vulnerabilities here or post the details publicly, including in a GitHub issue. Report them privately using the form on our [Security page](https://www.paidmembershipspro.com/documentation/advanced/security/#report-vulnerability).__ You need a free PMPro account to send a report.
 * Submit a ticket for your issue, assuming one does not already exist.
   * Raise it on our [Issue Tracker](https://github.com/strangerstudios/pmpro-addon-packages/issues/new/choose)
   * Clearly describe the issue including steps to reproduce the bug.
